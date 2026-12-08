@@ -1,0 +1,32 @@
+.grid {
+  --cell-width: 180px;
+  --cell-height: calc(var(--cell-width) * 1.5); /* 2:3 poster ratio */
+  --gap: var(--space-4);
+
+  display: grid;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* Uniform grid: columns stretch to fill the row; poster ratio sets height. */
+  grid-template-columns: repeat(auto-fill, minmax(var(--cell-width), 1fr));
+}
+
+/*
+ * Rating mosaic: fixed-size cells so a "featured" card can span exactly
+ * 2x2 cells. `dense` back-fills gaps left by the larger cards.
+ * Declared after .grid with the same specificity so these override it.
+ */
+.mosaic {
+  grid-template-columns: repeat(auto-fill, var(--cell-width));
+  grid-auto-rows: var(--cell-height);
+  grid-auto-flow: dense;
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .grid {
+    --cell-width: 150px;
+    --gap: var(--space-3);
+  }
+}
