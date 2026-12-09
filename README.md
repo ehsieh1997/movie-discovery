@@ -37,3 +37,7 @@ The key from the assignment needs to be manually set in `.env` (for the variable
 - **New sort:** add an entry to `SORT_OPTIONS`
 - **Pagination:** add `page` to `DiscoverParams`
 
+## AI Tools Used
+
+Free version of Claude (Anthropic) was used to plan the architecture, draft and review code, write tests, and write documentation. All generated code was reviewed and adjusted by me.
+
